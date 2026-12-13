@@ -1,0 +1,16 @@
+{
+  "status": "needs_api_key",
+  "generated_at": null,
+  "slate_date": null,
+  "window_start": null,
+  "window_end": null,
+  "filters": {
+    "markets": ["points", "rebounds", "assists"],
+    "min_streak": 8,
+    "lookback_days": 30,
+    "min_decimal_odds": 1.2
+  },
+  "games": [],
+  "props": [],
+  "message": "Add a BALLDONTLIE GOAT API key as the GitHub repository secret BDL_API_KEY, then run the Refresh NBA Prop Data workflow."
+}

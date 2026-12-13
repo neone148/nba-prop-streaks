@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10131d" />
+  <meta name="description" content="NBA player prop streak screener for points, rebounds and assists, filtered by recent form and sportsbook odds." />
+  <title>NBA Prop Streaks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="NBA Prop Streaks home">
+        <span class="brand-mark">N</span>
+        <span class="brand-copy"><strong>PROP STREAKS</strong><small>NBA • DAILY SCREENER</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="timezone-label"><span class="live-dot"></span> PHILIPPINE TIME</span>
+        <button id="reloadButton" class="ghost-button" type="button"><span aria-hidden="true">↻</span> Reload data</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> RECENT FORM, NOT OLD TRENDS</div>
+          <h1>Find the streak.<br><span>Check the line.</span></h1>
+          <p class="hero-description">A daily scan of NBA points, rebounds and assists props that have cleared the same threshold in at least eight straight games.</p>
+          <div class="rule-chips">
+            <span>30-DAY GAME LOG</span><span>8+ CONSECUTIVE HITS</span><span>1.20+ DECIMAL ODDS</span>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-top"><span>SCREENING RULES</span><span class="panel-icon">⌁</span></div>
+          <div class="rule-row"><span>Markets</span><strong>PTS / REB / AST</strong></div>
+          <div class="rule-row"><span>Recent window</span><strong>Last 30 days</strong></div>
+          <div class="rule-row"><span>Minimum streak</span><strong>8 games</strong></div>
+          <div class="rule-row"><span>Minimum odds</span><strong>1.20 decimal</strong></div>
+          <div class="rule-note">Alternate lines are included when a sportsbook currently offers them.</div>
+        </div>
+      </section>
+
+      <section class="status-strip" aria-live="polite">
+        <div class="status-left"><span class="status-dot" id="statusDot"></span><span id="statusText">Waiting for the first data refresh</span></div>
+        <div class="updated-at" id="updatedAt">No snapshot loaded</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Today's summary">
+        <article class="metric-card"><div class="metric-label">QUALIFYING PROPS</div><div class="metric-value" id="propCount">—</div><div class="metric-foot">Meets all screening rules</div></article>
+        <article class="metric-card"><div class="metric-label">PLAYERS FOUND</div><div class="metric-value" id="playerCount">—</div><div class="metric-foot">Unique player names</div></article>
+        <article class="metric-card"><div class="metric-label">LONGEST STREAK</div><div class="metric-value" id="longestStreak">—</div><div class="metric-foot">Consecutive games cleared</div></article>
+        <article class="metric-card accent-card"><div class="metric-label">TODAY'S SLATE</div><div class="metric-value" id="gameCount">—</div><div class="metric-foot" id="slateDate">Games scheduled today</div></article>
+      </section>
+
+      <section class="board-section">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> THE BOARD</div><h2>Qualified player props</h2></div>
+          <div class="board-note">Grouped by team <span>•</span> Sorted by streak length</div>
+        </div>
+
+        <div class="filters">
+          <div class="market-tabs" role="group" aria-label="Filter by market">
+            <button class="market-tab active" data-market="all" type="button">All props <span id="allTabCount">0</span></button>
+            <button class="market-tab" data-market="points" type="button">Points</button>
+            <button class="market-tab" data-market="rebounds" type="button">Rebounds</button>
+            <button class="market-tab" data-market="assists" type="button">Assists</button>
+          </div>
+          <div class="filter-tools">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search player or team" autocomplete="off" /></label>
+            <select id="teamSelect" aria-label="Filter by team"><option value="all">All teams</option></select>
+          </div>
+        </div>
+
+        <div class="board-meta"><span id="resultsLabel">Showing qualifying props</span><span class="filter-lock">MIN ODDS <strong>1.20</strong></span></div>
+        <div id="teamBoard" class="team-board"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon">◎</div>
+          <h3 id="emptyTitle">No qualifying props yet</h3>
+          <p id="emptyDescription">Once the data feed is connected and the daily refresh runs, qualifying props will appear here.</p>
+        </div>
+      </section>
+
+      <section class="methodology">
+        <div class="method-icon">i</div>
+        <div><strong>How a prop qualifies</strong><p>The player must have cleared the exact listed threshold in at least eight consecutive appearances, with every streak game inside the 30-day window. The average uses only games in that same window. The odds shown are the current available over/milestone price in the feed; prices and availability can change.</p></div>
+      </section>
+    </main>
+
+    <footer><span>NBA PROP STREAKS</span><span>For statistical screening only • Not a betting guarantee</span></footer>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
